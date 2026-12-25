@@ -15,7 +15,10 @@ jobs:
       - name: Install Mono and SQLite
         run: |
           sudo apt-get update
-          sudo apt-get install -y mono-complete libgdiplus libsqlite3-0
+          # libgtk2.0-0 (libgtk2.0-0t64 on newer releases) provides libgtk-x11-2.0.so.0,
+          # which Mono WinForms needs for the GTK theme (avoids the "Gtk not found" warning).
+          sudo apt-get install -y mono-complete libgdiplus libsqlite3-0 fonts-dejavu-core
+          sudo apt-get install -y libgtk2.0-0t64 || sudo apt-get install -y libgtk2.0-0
 
       - name: Build GastrOS Wrapper (Release)
         run: xbuild /p:Configuration=Release Gastros/src/Wrapper/Wrapper.csproj
