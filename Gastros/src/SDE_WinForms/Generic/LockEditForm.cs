@@ -67,6 +67,22 @@ namespace GastrOs.Sde.Views.WinForms.Generic
             reportButton = new Button { Text = GuiDictionary.Lookup("reportOption") };
             deleteButton.Enabled = false;
 
+            // Mono on Linux/macOS resolves the default WinForms font ("Microsoft Sans Serif")
+            // to a font whose button text is not painted, so the localised OK/Edit/Save/
+            // Delete/Report/Cancel labels appear blank even though Button.Text is set.
+            // Use a static TrueType font on Unix; Windows keeps its default font.
+            if (Environment.OSVersion.Platform == PlatformID.Unix)
+            {
+                Font labelFont = FindUnixButtonFont(closeButton.Font);
+                if (labelFont != null)
+                {
+                    closeButton.Font = labelFont;
+                    editButton.Font = labelFont;
+                    deleteButton.Font = labelFont;
+                    reportButton.Font = labelFont;
+                }
+            }
+
             closeButton.Click += HandleCloseClick;
             editButton.Click += HandleEditSave;
             reportButton.Click += HandleReport;
@@ -249,6 +265,29 @@ namespace GastrOs.Sde.Views.WinForms.Generic
                                    : GuiDictionary.Lookup("okOption");
             editButton.Text = editing ? GuiDictionary.Lookup("saveOption") : GuiDictionary.Lookup("editOption");
             content.SetEditable(editing);
+        }
+
+
+        /// <summary>
+        /// Returns a Unix-friendly button font (DejaVu Sans, else Liberation Sans), or null
+        /// if neither is installed so the original font is kept.
+        /// </summary>
+        private static Font FindUnixButtonFont(Font current)
+        {
+            foreach (string family in new[] { "DejaVu Sans", "Liberation Sans" })
+            {
+                try
+                {
+                    Font candidate = new Font(family, current.SizeInPoints, current.Style);
+                    if (string.Equals(candidate.Name, family, StringComparison.OrdinalIgnoreCase))
+                        return candidate;
+                    candidate.Dispose();
+                }
+                catch (ArgumentException)
+                {
+                }
+            }
+            return null;
         }
 
         protected override Size DefaultSize

@@ -14,8 +14,11 @@ sudo apt-get install -y \
   mono-complete \
   libgdiplus \
   libsqlite3-0 \
-  fonts-dejavu-core
+  fonts-dejavu-core \
+  libgtk2.0-0t64
 ```
+
+`libgtk2.0-0t64` (named `libgtk2.0-0` on Ubuntu 22.04 and other releases before the 64-bit `time_t` transition) provides `libgtk-x11-2.0.so.0`. Mono WinForms uses it for the GTK theme; without it Mono prints `Gtk not found (missing LD_LIBRARY_PATH to libgtk-x11-2.0.so.0?), using built-in colorscheme`. The library is found through the normal dynamic linker path, so neither `LD_LIBRARY_PATH` nor `MONO_THEME` needs to be set. `fonts-dejavu-core` provides the DejaVu Sans font used for the `LockEditForm` button labels (see patch 7).
 
 Optional (only needed for headless execution / automated screenshots):
 
@@ -109,15 +112,24 @@ All changes on branch `linux-mono-build` (merged into `main`) are kept minimal a
    - `Gastros/src/Wrapper/Forms/DataEntry/ExaminationView.cs` & `Forms/Patient/PatientView.cs`: clamp null/`DateTime.MinValue` dates before binding to `DateTimePicker` (Mono strictly enforces `MinDate..MaxDate` during `Binding.PushData`).
    - `Gastros/src/SDE_WinForms/MultiChoiceWidget.cs`, `Generic/BoxPanel.cs`, `SplasherWidget.cs`: guard `Control.Text` against `null` (Mono's `XplatUIX11.CreateWindow` throws `ArgumentNullException` on null window text) and show the `Site(s)` splash dialog via `ShowDialog(FindForm())` on Unix so it stays open inside modal `LockEditForm` windows.
    - `Gastros/src/Wrapper/Forms/EntryScreen.Designer.cs`: explicit button `BackColor`/`ForeColor` so buttons remain legible on Mono's built-in theme against the black background.
+7. **Visible `LockEditForm` button labels on Unix**
+   - `Gastros/src/SDE_WinForms/Generic/LockEditForm.cs`: on Unix only (`Environment.OSVersion.Platform == PlatformID.Unix`), the OK/Edit/Save/Delete/Report/Cancel buttons are given a DejaVu Sans (or Liberation Sans) font of the same size and style. If neither font is installed, the original font is kept. Windows is unaffected.
+   - Root cause: this was **not** a resource problem. A probe of `GuiDictionary`/`ResourceManager` shows the neutral `LocalisedGuiStrings.resources` embedded by `xbuild` returns OK/Edit/Save/Delete/Report/Cancel for en-NZ, en-US, en and the invariant culture, and the `tr-TR` satellite assembly returns Tamam/Değiştir/Kaydet/Sil/Rapor Yaz/İptal. The strings were set on the buttons but Mono's Linux text rendering did not paint them in the default WinForms button font. Changing the button font makes them visible.
 
 ---
 
 ## 5. Known Issues & Limitations on Linux / Mono
 
-- **Built-in WinForms theme:** Without GTK2 theme libraries, Mono logs `Gtk not found, using built-in colorscheme` and uses its classic grey WinForms look (harmless).
-- **Empty button labels on `LockEditForm` bottom bar:** Under `en-NZ` culture, Mono's `ResourceManager` lookup for `LocalisedGuiStrings` may leave the bottom-bar OK/Edit/Delete buttons blank on some dialogs; clicking them still works normally.
+Fixed in v0.2-linux-mono:
+
+- ~~**Built-in WinForms theme / `Gtk not found` warning.**~~ Fixed: install `libgtk2.0-0t64` (or `libgtk2.0-0`), as listed in section 1 and in the CI workflow. The warning no longer appears in the log.
+- ~~**Empty button labels on `LockEditForm` bottom bar.**~~ Fixed by patch 7. Labels now show under en-NZ, en-US, tr-TR and the invariant UI culture.
+
+Remaining:
+
 - **RDLC print layout:** Reports render as formatted rich text rather than Microsoft ReportViewer's RDLC print preview, and can be copied or saved as `.txt`.
 - **`WrapperConfig.Save()`:** On exit, GastrOS writes its current `WrapperSettings` back to `GastrOs.Wrapper.exe.config`.
+- **`language="invariant"`:** GastrOS resolves its report formatter by the configured `language`, and only named languages are registered, so the invariant culture can only be exercised as the UI culture, not via the config attribute.
 
 ---
 
