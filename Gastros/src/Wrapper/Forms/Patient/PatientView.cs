@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 using GastrOs.Wrapper.DataObjects;
@@ -28,6 +28,8 @@ namespace GastrOs.Wrapper.Forms.Patient
                 if (patient == value)
                     return;
                 patient = value;
+                if (patient != null && (patient.Birthdate < dobChooser.MinDate || patient.Birthdate > dobChooser.MaxDate))
+                    patient.Birthdate = new DateTime(1970, 1, 1);
                 patientBindingSource.Clear();
                 patientBindingSource.Add(patient);
                 patientBindingSource.MoveFirst();
@@ -36,6 +38,8 @@ namespace GastrOs.Wrapper.Forms.Patient
 
         private void Form_Load(object sender, EventArgs e)
         {
+            if (patient != null && (patient.Birthdate < dobChooser.MinDate || patient.Birthdate > dobChooser.MaxDate))
+                patient.Birthdate = new DateTime(1970, 1, 1);
             patientBindingSource.Add(patient);
             patientBindingSource.MoveFirst();
 

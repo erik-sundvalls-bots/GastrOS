@@ -38,7 +38,7 @@ namespace GastrOs.Sde.Views.WinForms
                                           OpenSplash();
                                       };
 
-            popupDialog = new AutoHideForm(this) { AutoSize = true };
+            popupDialog = new AutoHideForm(this) { AutoSize = true, AutoHide = (Environment.OSVersion.Platform != PlatformID.Unix) };
             popupDialog.MinimizeBox = false;
             popupDialog.MaximizeBox = false;
             popupDialog.VisibleChanged += delegate
@@ -75,8 +75,8 @@ namespace GastrOs.Sde.Views.WinForms
             {
                 if (Title == value)
                     return;
-                splashButton.Text = value;
-                popupDialog.Text = value;
+                splashButton.Text = value ?? "";
+                popupDialog.Text = value ?? "";
                 //fire off event as per interface contract
                 OnTitleChanged(EventArgs.Empty);
             }
@@ -131,8 +131,16 @@ namespace GastrOs.Sde.Views.WinForms
             popupDialog.AutoScrollMinSize = minSize;
             popupDialog.ClientSize = new Size(Math.Min(minSize.Width, MaxSplashWidth),
                                               Math.Min(minSize.Height, MaxSplashHeight));
-            popupDialog.Show();
-            OnSplashOpen(EventArgs.Empty);
+            if (Environment.OSVersion.Platform == PlatformID.Unix)
+            {
+                OnSplashOpen(EventArgs.Empty);
+                popupDialog.ShowDialog(FindForm());
+            }
+            else
+            {
+                popupDialog.Show();
+                OnSplashOpen(EventArgs.Empty);
+            }
         }
 
         public void CloseSplash()

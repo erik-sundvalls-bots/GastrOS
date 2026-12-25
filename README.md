@@ -1,3 +1,7 @@
+> **Linux / Mono Build Fork** — Forked from Koray Atalag's [`atalagk/GastrOS`](https://github.com/atalagk/GastrOS) (GPL-3.0) with minimal patches to compile and run natively on Linux under Mono. See [**`BUILD-LINUX.md`**](BUILD-LINUX.md) for step-by-step build instructions and [Releases](https://github.com/erik-sundvalls-bots/GastrOS/releases) for a precompiled Linux tarball. See also the browser remake at [`erik-sundvalls-bots/gastros-web`](https://github.com/erik-sundvalls-bots/gastros-web).
+
+---
+
 # GastrOS – Gastrointestinal Endoscopy Reporting Application
 
 GastrOS is an endoscopic reporting application based on open standards: openEHR and MST. GUI is driven by Archetypes/Templates. It is part of our research at the University of Auckland to investigate software maintainability and interoperability.

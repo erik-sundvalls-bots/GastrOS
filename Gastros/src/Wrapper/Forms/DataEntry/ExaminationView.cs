@@ -82,19 +82,21 @@ namespace GastrOs.Wrapper.Forms.DataEntry
 
         private void ExaminationView_Load(object sender, EventArgs e)
         {
+            // Guard null/MinValue dates before WinForms data binding (Mono DateTimePicker enforces MinDate..MaxDate strictly)
+            if (examination.EndoscopyDate < endoDateChooser.MinDate || examination.EndoscopyDate > endoDateChooser.MaxDate)
+                examination.EndoscopyDate = DateTime.Today;
+            foreach (Binding b in reportDateChooser.DataBindings)
+                b.NullValue = DateTime.Today;
+
             examinationBindingSource.Add(examination);
             examinationBindingSource.MoveFirst();
 
             if (!examination.ReportDate.HasValue)
                 reportDateChooser.Checked = false; 
             else
-                reportDateChooser.Checked=true;
+                reportDateChooser.Checked = true;
             
             reportDateChooser.MaxDate = DateTime.Now;
-
-            // We don't want null endoscopy date
-            if (examination.EndoscopyDate.Equals(new DateTime()))
-                examination.EndoscopyDate = DateTime.Now;
         }
 
         public EndoscopyType SelectedEndoscopyType

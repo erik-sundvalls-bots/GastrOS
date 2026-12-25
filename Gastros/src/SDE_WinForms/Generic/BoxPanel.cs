@@ -15,7 +15,7 @@ namespace GastrOs.Sde.Views.WinForms.Generic
         private Control baseContainer; //either this or frame
         private Control contents;
         private bool framed;
-        private string text;
+        private string text = "";
 
         public BoxPanel()
         {
@@ -154,7 +154,7 @@ namespace GastrOs.Sde.Views.WinForms.Generic
                     return;
                 text = value;
                 if (Framed)
-                    baseContainer.Text = text;
+                    baseContainer.Text = text ?? "";
                 OnTextChanged(EventArgs.Empty);
             }
         }

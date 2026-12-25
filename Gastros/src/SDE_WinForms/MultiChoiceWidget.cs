@@ -48,7 +48,7 @@ namespace GastrOs.Sde.Views.WinForms
             {
                 title = value;
                 if (ShowTitle)
-                    basePanel.Text = title;
+                    basePanel.Text = title ?? "";
                 //Notify listeners of change
                 OnTitleChanged(EventArgs.Empty);
             }
@@ -141,7 +141,7 @@ namespace GastrOs.Sde.Views.WinForms
             set
             {
                 showTitle = value;
-                basePanel.Text = showTitle ? title : null;
+                basePanel.Text = showTitle ? (title ?? "") : "";
             }
         }
 

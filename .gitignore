@@ -1,0 +1,7 @@
+bin/
+obj/
+*.mdb
+*.pdb
+logs/
+logs\*
+*.bak
