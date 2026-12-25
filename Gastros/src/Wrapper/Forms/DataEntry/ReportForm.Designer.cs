@@ -2,15 +2,8 @@ namespace GastrOs.Wrapper.Forms.DataEntry
 {
     partial class ReportForm
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,60 +15,72 @@ namespace GastrOs.Wrapper.Forms.DataEntry
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            Microsoft.Reporting.WinForms.ReportDataSource reportDataSource1 = new Microsoft.Reporting.WinForms.ReportDataSource();
-            this.BindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.reportViewer1 = new Microsoft.Reporting.WinForms.ReportViewer();
-            ((System.ComponentModel.ISupportInitialize)(this.BindingSource)).BeginInit();
+            this.toolbarPanel = new System.Windows.Forms.FlowLayoutPanel();
+            this.btnCopy = new System.Windows.Forms.Button();
+            this.btnSave = new System.Windows.Forms.Button();
+            this.btnClose = new System.Windows.Forms.Button();
+            this.reportBox = new System.Windows.Forms.RichTextBox();
+            this.toolbarPanel.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // BindingSource
-            // 
-            this.BindingSource.AllowNew = false;
-            this.BindingSource.DataSource = typeof(GastrOs.Wrapper.DataObjects.ReportExam);
-            // 
-            // reportViewer1
-            // 
-            this.reportViewer1.AutoSize = true;
-            this.reportViewer1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.reportViewer1.Dock = System.Windows.Forms.DockStyle.Fill;
-            reportDataSource1.Name = "ReportExam";
-            reportDataSource1.Value = this.BindingSource;
-            this.reportViewer1.LocalReport.DataSources.Add(reportDataSource1);
-            this.reportViewer1.LocalReport.ReportEmbeddedResource = "GastrOs.Wrapper.Reports.Report2.rdlc";
-            this.reportViewer1.Location = new System.Drawing.Point(0, 0);
-            this.reportViewer1.Name = "reportViewer1";
-            this.reportViewer1.Size = new System.Drawing.Size(784, 564);
-            this.reportViewer1.TabIndex = 0;
-            this.reportViewer1.ZoomMode = Microsoft.Reporting.WinForms.ZoomMode.FullPage;
-            // 
+            //
+            // toolbarPanel
+            //
+            this.toolbarPanel.Controls.Add(this.btnCopy);
+            this.toolbarPanel.Controls.Add(this.btnSave);
+            this.toolbarPanel.Controls.Add(this.btnClose);
+            this.toolbarPanel.Dock = System.Windows.Forms.DockStyle.Top;
+            this.toolbarPanel.Height = 36;
+            this.toolbarPanel.Padding = new System.Windows.Forms.Padding(6, 4, 6, 4);
+            //
+            // btnCopy
+            //
+            this.btnCopy.Text = "Copy Text";
+            this.btnCopy.AutoSize = true;
+            this.btnCopy.Click += new System.EventHandler(this.btnCopy_Click);
+            //
+            // btnSave
+            //
+            this.btnSave.Text = "Save .txt...";
+            this.btnSave.AutoSize = true;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
+            //
+            // btnClose
+            //
+            this.btnClose.Text = "Close";
+            this.btnClose.AutoSize = true;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
+            //
+            // reportBox
+            //
+            this.reportBox.BackColor = System.Drawing.Color.White;
+            this.reportBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.reportBox.ReadOnly = true;
+            this.reportBox.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.Vertical;
+            this.reportBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            //
             // ReportForm
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(784, 564);
-            this.Controls.Add(this.reportViewer1);
+            this.ClientSize = new System.Drawing.Size(820, 620);
+            this.Controls.Add(this.reportBox);
+            this.Controls.Add(this.toolbarPanel);
             this.Name = "ReportForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "GastrOS Report";
-            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.ReportForm_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.BindingSource)).EndInit();
+            this.toolbarPanel.ResumeLayout(false);
             this.ResumeLayout(false);
-            this.PerformLayout();
-
         }
 
         #endregion
 
-        private Microsoft.Reporting.WinForms.ReportViewer reportViewer1;
-        private System.Windows.Forms.BindingSource BindingSource;
-
+        private System.Windows.Forms.FlowLayoutPanel toolbarPanel;
+        private System.Windows.Forms.Button btnCopy;
+        private System.Windows.Forms.Button btnSave;
+        private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.RichTextBox reportBox;
     }
 }

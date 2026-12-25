@@ -57,7 +57,9 @@ namespace GastrOs.Wrapper.Forms
             this.btnDataEntry.Size = new System.Drawing.Size(312, 37);
             this.btnDataEntry.TabIndex = 1;
             this.btnDataEntry.Text = "&DATA ENTRY/UPDATE";
-            this.btnDataEntry.UseVisualStyleBackColor = true;
+            this.btnDataEntry.UseVisualStyleBackColor = false;
+            this.btnDataEntry.BackColor = System.Drawing.SystemColors.Control;
+            this.btnDataEntry.ForeColor = System.Drawing.SystemColors.ControlText;
             this.btnDataEntry.Click += new System.EventHandler(this.btnDataEntry_Click);
             // 
             // btnSysops
@@ -68,7 +70,9 @@ namespace GastrOs.Wrapper.Forms
             this.btnSysops.Size = new System.Drawing.Size(312, 37);
             this.btnSysops.TabIndex = 2;
             this.btnSysops.Text = "&SYSTEM OPERATIONS";
-            this.btnSysops.UseVisualStyleBackColor = true;
+            this.btnSysops.UseVisualStyleBackColor = false;
+            this.btnSysops.BackColor = System.Drawing.SystemColors.Control;
+            this.btnSysops.ForeColor = System.Drawing.SystemColors.ControlText;
             // 
             // lnkDisclaimer
             // 
@@ -95,7 +99,7 @@ namespace GastrOs.Wrapper.Forms
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(229, 15);
             this.label2.TabIndex = 4;
-            this.label2.Text = "Copyright © 2009 - University of Auckland";
+            this.label2.Text = "Copyright Â© 2009 - University of Auckland";
             // 
             // lnkWebsite
             // 
@@ -119,7 +123,9 @@ namespace GastrOs.Wrapper.Forms
             this.btnExit.Size = new System.Drawing.Size(312, 37);
             this.btnExit.TabIndex = 2;
             this.btnExit.Text = "&EXIT";
-            this.btnExit.UseVisualStyleBackColor = true;
+            this.btnExit.UseVisualStyleBackColor = false;
+            this.btnExit.BackColor = System.Drawing.SystemColors.Control;
+            this.btnExit.ForeColor = System.Drawing.SystemColors.ControlText;
             this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
             // 
             // EntryScreen

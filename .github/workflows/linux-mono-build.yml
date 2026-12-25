@@ -1,0 +1,29 @@
+name: Build GastrOS (Linux / Mono)
+
+on:
+  push:
+    branches: [ main, linux-mono-build ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Mono and SQLite
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mono-complete libgdiplus libsqlite3-0
+
+      - name: Build GastrOS Wrapper (Release)
+        run: xbuild /p:Configuration=Release Gastros/src/Wrapper/Wrapper.csproj
+
+      - name: Verify build output
+        run: |
+          test -f Gastros/src/Wrapper/bin/Release/GastrOs.Wrapper.exe
+          test -f Gastros/src/Wrapper/bin/Release/GastrOs.Sde.dll
+          test -f Gastros/src/Wrapper/bin/Release/GastrOs.Sde.Views.WinForms.dll
+          test -d Gastros/src/Wrapper/bin/Release/Knowledge
+          test -f Gastros/src/Wrapper/bin/Release/data/gastros.db
